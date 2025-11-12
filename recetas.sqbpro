@@ -1,0 +1,308 @@
+<?xml version="1.0" encoding="UTF-8"?><sqlb_project><db path="recetas.db" readonly="0" foreign_keys="1" case_sensitive_like="0" temp_store="0" wal_autocheckpoint="1000" synchronous="2"/><attached/><window><main_tabs open="structure browser pragmas query" current="1"/></window><tab_structure><column_width id="0" width="300"/><column_width id="1" width="0"/><column_width id="2" width="100"/><column_width id="3" width="1425"/><column_width id="4" width="0"/><expanded_item id="0" parent="1"/><expanded_item id="1" parent="1"/><expanded_item id="2" parent="1"/><expanded_item id="3" parent="1"/></tab_structure><tab_browse><table title="recetas" custom_title="0" dock_id="1" table="4,7:mainrecetas"/><dock_state state="000000ff00000000fd00000001000000020000057e0000038efc0100000001fb000000160064006f0063006b00420072006f007700730065003101000000000000057e0000012100ffffff000002590000000000000004000000040000000800000008fc00000000"/><default_encoding codec=""/><browse_table_settings><table schema="main" name="ingredientes" show_row_id="0" encoding="" plot_x_axis="" unlock_view_pk="_rowid_" freeze_columns="0"><sort/><column_widths><column index="1" value="29"/><column index="2" value="51"/><column index="3" value="56"/><column index="4" value="113"/></column_widths><filter_values/><conditional_formats/><row_id_formats/><display_formats/><hidden_columns/><plot_y_axes/><global_filter/></table><table schema="main" name="receta_tags" show_row_id="0" encoding="" plot_x_axis="" unlock_view_pk="_rowid_" freeze_columns="0"><sort/><column_widths><column index="1" value="63"/><column index="2" value="46"/></column_widths><filter_values/><conditional_formats/><row_id_formats/><display_formats/><hidden_columns/><plot_y_axes/><global_filter/></table><table schema="main" name="recetas" show_row_id="0" encoding="" plot_x_axis="" unlock_view_pk="_rowid_" freeze_columns="0"><sort/><column_widths><column index="1" value="29"/><column index="2" value="265"/><column index="3" value="49"/><column index="4" value="300"/><column index="5" value="300"/><column index="6" value="39"/><column index="7" value="52"/></column_widths><filter_values/><conditional_formats/><row_id_formats/><display_formats/><hidden_columns/><plot_y_axes/><global_filter/></table></browse_table_settings></tab_browse><tab_sql><sql name="SQL 1*">-- ===== RECETA 11: Pepián de Pollo =====
+INSERT INTO recetas (nombre, imagen, ingredientes, pasos) 
+VALUES (
+    'Pepián de Pollo', 
+    NULL, 
+    'Pollo en piezas|||ING|||Tomate|||ING|||Miltomate|||ING|||Chile guaque|||ING|||Chile pasa|||ING|||Pepitoria|||ING|||Ajonjolí|||ING|||Arroz cocido|||ING|||Sal y pimienta al gusto', 
+    'Asar los tomates, miltomates, chiles, pepitoria y ajonjolí.|||---|||Cocer el pollo en agua con sal y verduras para hacer un caldo.|||---|||Licuar los ingredientes asados con un poco de caldo hasta obtener una salsa espesa.|||---|||Verter la salsa sobre el pollo y dejar hervir 15 minutos. Servir con arroz cocido.'
+);
+INSERT INTO receta_tags (receta_id, tag_id) VALUES
+    ((SELECT id FROM recetas WHERE nombre = 'Pepián de Pollo'), (SELECT id FROM tags WHERE nombre = 'Plato Fuerte'));
+
+-- ===== RECETA 12: Jocón =====
+INSERT INTO recetas (nombre, imagen, ingredientes, pasos) 
+VALUES (
+    'Jocón', 
+    NULL, 
+    'Pollo en piezas|||ING|||Miltomate|||ING|||Cebolla|||ING|||Cilantro|||ING|||Chile pimiento verde|||ING|||Masa de maíz disuelta en agua|||ING|||Sal al gusto', 
+    'Cocer el pollo con sal y un poco de cebolla.|||---|||Licuar el miltomate, cebolla, cilantro y pimiento con caldo.|||---|||Sofreír la mezcla en una olla.|||---|||Agregar el pollo y espesar con la masa disuelta. Cocinar hasta que espese. Servir con arroz blanco.'
+);
+INSERT INTO receta_tags (receta_id, tag_id) VALUES
+    ((SELECT id FROM recetas WHERE nombre = 'Jocón'), (SELECT id FROM tags WHERE nombre = 'Plato Fuerte')),
+    ((SELECT id FROM recetas WHERE nombre = 'Jocón'), (SELECT id FROM tags WHERE nombre = 'Saludable'));
+
+-- ===== RECETA 13: Hilachas =====
+INSERT INTO recetas (nombre, imagen, ingredientes, pasos) 
+VALUES (
+    'Hilachas', 
+    NULL, 
+    'Carne de res para deshebrar|||ING|||Tomate|||ING|||Miltomate|||ING|||Chile guaque|||ING|||Zanahoria|||ING|||Papa|||ING|||Sal y pimienta al gusto', 
+    'Cocer la carne hasta que esté suave y deshebrar.|||---|||Asar y licuar tomates, miltomates y chile para hacer la salsa.|||---|||Freír la salsa y agregar la carne.|||---|||Añadir zanahoria y papa en trozos y cocinar hasta que estén suaves.'
+);
+INSERT INTO receta_tags (receta_id, tag_id) VALUES
+    ((SELECT id FROM recetas WHERE nombre = 'Hilachas'), (SELECT id FROM tags WHERE nombre = 'Plato Fuerte'));
+
+-- ===== RECETA 14: Rellenitos de Plátano =====
+INSERT INTO recetas (nombre, imagen, ingredientes, pasos) 
+VALUES (
+    'Rellenitos de Plátano', 
+    NULL, 
+    'Plátanos maduros|||ING|||Frijoles negros volteados|||ING|||Azúcar|||ING|||Canela en polvo|||ING|||Aceite para freír', 
+    'Cocer los plátanos con cáscara. Pelarlos y hacer puré.|||---|||Tomar una porción, aplanarla y rellenarla con frijoles.|||---|||Cerrar y formar una bolita.|||---|||Freír hasta dorar y espolvorear azúcar y canela.'
+);
+INSERT INTO receta_tags (receta_id, tag_id) VALUES
+    ((SELECT id FROM recetas WHERE nombre = 'Rellenitos de Plátano'), (SELECT id FROM tags WHERE nombre = 'Postre')),
+    ((SELECT id FROM recetas WHERE nombre = 'Rellenitos de Plátano'), (SELECT id FROM tags WHERE nombre = 'Fácil'));
+
+-- ===== RECETA 15: Desayuno Chapín =====
+INSERT INTO recetas (nombre, imagen, ingredientes, pasos) 
+VALUES (
+    'Desayuno Chapín', 
+    NULL, 
+    'Huevos|||ING|||Frijoles volteados|||ING|||Plátano maduro|||ING|||Queso fresco|||ING|||Crema|||ING|||Tortillas calientes o pan francés', 
+    'Freír los huevos al gusto.|||---|||Calentar los frijoles.|||---|||Freír rodajas de plátano.|||---|||Servir todo con queso, crema y tortillas o pan.'
+);
+INSERT INTO receta_tags (receta_id, tag_id) VALUES
+    ((SELECT id FROM recetas WHERE nombre = 'Desayuno Chapín'), (SELECT id FROM tags WHERE nombre = 'Desayuno')),
+    ((SELECT id FROM recetas WHERE nombre = 'Desayuno Chapín'), (SELECT id FROM tags WHERE nombre = 'Fácil'));
+
+-- ===== RECETA 16: Tostadas con Guacamole =====
+INSERT INTO recetas (nombre, imagen, ingredientes, pasos) 
+VALUES (
+    'Tostadas con Guacamole', 
+    NULL, 
+    'Tostadas de maíz|||ING|||Aguacates maduros|||ING|||Cebolla|||ING|||Jugo de limón|||ING|||Sal|||ING|||Cilantro picado (opcional)', 
+    'Machacar los aguacates.|||---|||Agregar cebolla picada, limón y sal.|||---|||Mezclar bien y untar sobre las tostadas.|||---|||Decorar con cilantro o queso rallado.'
+);
+INSERT INTO receta_tags (receta_id, tag_id) VALUES
+    ((SELECT id FROM recetas WHERE nombre = 'Tostadas con Guacamole'), (SELECT id FROM tags WHERE nombre = 'Fácil')),
+    ((SELECT id FROM recetas WHERE nombre = 'Tostadas con Guacamole'), (SELECT id FROM tags WHERE nombre = 'Cena')),
+    ((SELECT id FROM recetas WHERE nombre = 'Tostadas con Guacamole'), (SELECT id FROM tags WHERE nombre = 'Saludable'));
+
+-- ===== RECETA 17: Caldo de Res =====
+INSERT INTO recetas (nombre, imagen, ingredientes, pasos) 
+VALUES (
+    'Caldo de Res', 
+    NULL, 
+    'Carne de res (costilla o posta)|||ING|||Elote|||ING|||Güisquil|||ING|||Yuca|||ING|||Zanahoria|||ING|||Repollo|||ING|||Culantro y hierbabuena|||ING|||Sal al gusto', 
+    'Cocer la carne con sal, culantro y hierbabuena.|||---|||Agregar elote y yuca cuando la carne esté blanda.|||---|||Añadir el resto de verduras y cocinar hasta que estén suaves.|||---|||Servir con arroz y limón.'
+);
+INSERT INTO receta_tags (receta_id, tag_id) VALUES
+    ((SELECT id FROM recetas WHERE nombre = 'Caldo de Res'), (SELECT id FROM tags WHERE nombre = 'Plato Fuerte')),
+    ((SELECT id FROM recetas WHERE nombre = 'Caldo de Res'), (SELECT id FROM tags WHERE nombre = 'Saludable'));
+
+-- ===== RECETA 18: Chuchitos =====
+INSERT INTO recetas (nombre, imagen, ingredientes, pasos) 
+VALUES (
+    'Chuchitos', 
+    NULL, 
+    'Masa de maíz|||ING|||Carne de cerdo o pollo|||ING|||Tomate|||ING|||Miltomate|||ING|||Chile pimiento|||ING|||Hojas de maíz (tuzas)|||ING|||Sal y manteca', 
+    'Preparar la masa con manteca y sal.|||---|||Licuar tomate, miltomate y chile para el recado.|||---|||Colocar masa en la tuza, añadir carne y recado.|||---|||Envolver y amarrar.|||---|||Cocer al vapor 1 hora y media.'
+);
+INSERT INTO receta_tags (receta_id, tag_id) VALUES
+    ((SELECT id FROM recetas WHERE nombre = 'Chuchitos'), (SELECT id FROM tags WHERE nombre = 'Plato Fuerte'));
+
+-- ===== RECETA 19: Frijoles Colorados con Chicharrón =====
+INSERT INTO recetas (nombre, imagen, ingredientes, pasos) 
+VALUES (
+    'Frijoles Colorados con Chicharrón', 
+    NULL, 
+    'Frijoles rojos|||ING|||Chicharrón de cerdo|||ING|||Tomate|||ING|||Cebolla|||ING|||Ajo|||ING|||Sal al gusto', 
+    'Dejar los frijoles en remojo toda la noche.|||---|||Cocer hasta que estén suaves.|||---|||Sofreír tomate, cebolla y ajo.|||---|||Agregar chicharrón y frijoles con su caldo.|||---|||Cocinar hasta que espese.'
+);
+INSERT INTO receta_tags (receta_id, tag_id) VALUES
+    ((SELECT id FROM recetas WHERE nombre = 'Frijoles Colorados con Chicharrón'), (SELECT id FROM tags WHERE nombre = 'Plato Fuerte'));
+
+-- ===== RECETA 20: Atol de Elote =====
+INSERT INTO recetas (nombre, imagen, ingredientes, pasos) 
+VALUES (
+    'Atol de Elote', 
+    NULL, 
+    'Elotes tiernos|||ING|||Leche|||ING|||Azúcar|||ING|||Canela en rama|||ING|||Agua', 
+    'Desgranar los elotes y licuarlos con leche y agua.|||---|||Colar la mezcla.|||---|||Cocer con azúcar y canela moviendo constantemente.|||---|||Retirar cuando espese y servir caliente.'
+);
+INSERT INTO receta_tags (receta_id, tag_id) VALUES
+    ((SELECT id FROM recetas WHERE nombre = 'Atol de Elote'), (SELECT id FROM tags WHERE nombre = 'Postre')),
+    ((SELECT id FROM recetas WHERE nombre = 'Atol de Elote'), (SELECT id FROM tags WHERE nombre = 'Desayuno')),
+    ((SELECT id FROM recetas WHERE nombre = 'Atol de Elote'), (SELECT id FROM tags WHERE nombre = 'Fácil'));
+-- nuevas recetas --
+-- ===== RECETA 21: Pollo al Horno con Papas =====
+INSERT INTO recetas (nombre, imagen, ingredientes, pasos) 
+VALUES (
+    'Pollo al Horno con Papas', 
+    NULL, 
+    'Muslos o pechugas de pollo|||ING|||Papas|||ING|||Ajo|||ING|||Aceite de oliva|||ING|||Sal|||ING|||Pimienta|||ING|||Perejil seco o fresco', 
+    'Precalentar el horno a 200°C.|||---|||Cortar las papas en trozos medianos y colocarlas en una bandeja junto con el pollo.|||---|||Sazonar con ajo, sal, pimienta y aceite de oliva.|||---|||Hornear durante 45 minutos o hasta que el pollo esté dorado y las papas suaves.|||---|||Servir caliente con perejil espolvoreado.'
+);
+INSERT INTO receta_tags (receta_id, tag_id) VALUES
+    ((SELECT id FROM recetas WHERE nombre = 'Pollo al Horno con Papas'), (SELECT id FROM tags WHERE nombre = 'Plato Fuerte')),
+    ((SELECT id FROM recetas WHERE nombre = 'Pollo al Horno con Papas'), (SELECT id FROM tags WHERE nombre = 'Fácil'));
+
+-- ===== RECETA 22: Enchiladas Guatemaltecas =====
+INSERT INTO recetas (nombre, imagen, ingredientes, pasos) 
+VALUES (
+    'Enchiladas Guatemaltecas', 
+    NULL, 
+    'Tostadas de maíz|||ING|||Carne molida de res|||ING|||Remolacha cocida|||ING|||Lechuga picada|||ING|||Huevo duro|||ING|||Tomate|||ING|||Cebolla|||ING|||Vinagre|||ING|||Sal y pimienta', 
+    'Cocer la carne con sal y pimienta.|||---|||Preparar una salsa con tomate y cebolla licuados y agregar a la carne.|||---|||Sobre cada tostada colocar lechuga, carne, remolacha rallada y rodaja de huevo duro.|||---|||Rociar un poco de vinagre y servir.'
+);
+INSERT INTO receta_tags (receta_id, tag_id) VALUES
+    ((SELECT id FROM recetas WHERE nombre = 'Enchiladas Guatemaltecas'), (SELECT id FROM tags WHERE nombre = 'Cena')),
+    ((SELECT id FROM recetas WHERE nombre = 'Enchiladas Guatemaltecas'), (SELECT id FROM tags WHERE nombre = 'Fácil'));
+
+-- ===== RECETA 23: Pasta Alfredo con Pollo =====
+INSERT INTO recetas (nombre, imagen, ingredientes, pasos) 
+VALUES (
+    'Pasta Alfredo con Pollo', 
+    NULL, 
+    'Pasta fettuccine o espagueti|||ING|||Pechuga de pollo|||ING|||Crema de leche|||ING|||Mantequilla|||ING|||Queso parmesano rallado|||ING|||Ajo|||ING|||Sal y pimienta', 
+    'Cocer la pasta según las instrucciones del paquete.|||---|||Saltear el ajo en mantequilla y añadir el pollo en tiras.|||---|||Agregar la crema y el queso hasta que espese.|||---|||Mezclar con la pasta y servir caliente.'
+);
+INSERT INTO receta_tags (receta_id, tag_id) VALUES
+    ((SELECT id FROM recetas WHERE nombre = 'Pasta Alfredo con Pollo'), (SELECT id FROM tags WHERE nombre = 'Plato Fuerte'));
+
+-- ===== RECETA 24: Ensalada de Atún =====
+INSERT INTO recetas (nombre, imagen, ingredientes, pasos) 
+VALUES (
+    'Ensalada de Atún', 
+    NULL, 
+    'Atún en agua o aceite|||ING|||Lechuga|||ING|||Tomate|||ING|||Cebolla|||ING|||Mayonesa|||ING|||Jugo de limón|||ING|||Sal y pimienta', 
+    'Cortar la lechuga, el tomate y la cebolla.|||---|||Mezclar con el atún escurrido.|||---|||Agregar mayonesa, limón, sal y pimienta al gusto.|||---|||Servir fría o sobre pan tostado.'
+);
+INSERT INTO receta_tags (receta_id, tag_id) VALUES
+    ((SELECT id FROM recetas WHERE nombre = 'Ensalada de Atún'), (SELECT id FROM tags WHERE nombre = 'Saludable')),
+    ((SELECT id FROM recetas WHERE nombre = 'Ensalada de Atún'), (SELECT id FROM tags WHERE nombre = 'Fácil'));
+
+-- ===== RECETA 25: Empanadas de Pollo =====
+INSERT INTO recetas (nombre, imagen, ingredientes, pasos) 
+VALUES (
+    'Empanadas de Pollo', 
+    NULL, 
+    'Masa para empanadas|||ING|||Pechuga de pollo desmenuzada|||ING|||Cebolla|||ING|||Tomate|||ING|||Ajo|||ING|||Aceite|||ING|||Sal y pimienta', 
+    'Sofreír el ajo, cebolla y tomate picados.|||---|||Agregar el pollo y sazonar.|||---|||Rellenar los discos de masa y cerrar con un tenedor.|||---|||Freír o hornear hasta que estén doradas.'
+);
+INSERT INTO receta_tags (receta_id, tag_id) VALUES
+    ((SELECT id FROM recetas WHERE nombre = 'Empanadas de Pollo'), (SELECT id FROM tags WHERE nombre = 'Cena')),
+    ((SELECT id FROM recetas WHERE nombre = 'Empanadas de Pollo'), (SELECT id FROM tags WHERE nombre = 'Fácil'));
+
+-- ===== RECETA 26: Sopa de Fideos =====
+INSERT INTO recetas (nombre, imagen, ingredientes, pasos) 
+VALUES (
+    'Sopa de Fideos', 
+    NULL, 
+    'Fideos finos|||ING|||Tomate|||ING|||Cebolla|||ING|||Ajo|||ING|||Aceite|||ING|||Agua o caldo de pollo|||ING|||Sal', 
+    'Licuar tomate, cebolla y ajo.|||---|||Freír la mezcla en aceite y añadir los fideos.|||---|||Verter el agua o caldo y sazonar.|||---|||Cocinar hasta que los fideos estén suaves. Servir caliente.'
+);
+INSERT INTO receta_tags (receta_id, tag_id) VALUES
+    ((SELECT id FROM recetas WHERE nombre = 'Sopa de Fideos'), (SELECT id FROM tags WHERE nombre = 'Plato Fuerte')),
+    ((SELECT id FROM recetas WHERE nombre = 'Sopa de Fideos'), (SELECT id FROM tags WHERE nombre = 'Fácil'));
+
+-- ===== RECETA 27: Panqueques Caseros =====
+INSERT INTO recetas (nombre, imagen, ingredientes, pasos) 
+VALUES (
+    'Panqueques Caseros', 
+    NULL, 
+    'Harina de trigo|||ING|||Leche|||ING|||Huevo|||ING|||Azúcar|||ING|||Polvo de hornear|||ING|||Mantequilla derretida|||ING|||Sal', 
+    'Mezclar harina, azúcar, sal y polvo de hornear.|||---|||Agregar leche, huevo y mantequilla.|||---|||Batir hasta obtener una mezcla homogénea.|||---|||Cocinar porciones en un sartén engrasado hasta dorar ambos lados.|||---|||Servir con miel o fruta.'
+);
+INSERT INTO receta_tags (receta_id, tag_id) VALUES
+    ((SELECT id FROM recetas WHERE nombre = 'Panqueques Caseros'), (SELECT id FROM tags WHERE nombre = 'Desayuno')),
+    ((SELECT id FROM recetas WHERE nombre = 'Panqueques Caseros'), (SELECT id FROM tags WHERE nombre = 'Postre')),
+    ((SELECT id FROM recetas WHERE nombre = 'Panqueques Caseros'), (SELECT id FROM tags WHERE nombre = 'Fácil'));
+
+-- ===== RECETA 28: Arroz con Leche Cremoso (CORREGIDO) =====
+INSERT INTO recetas (nombre, imagen, ingredientes, pasos) 
+VALUES (
+    'Arroz con Leche Cremoso', 
+    NULL, 
+    'Arroz|||ING|||Leche|||ING|||Azúcar|||ING|||Canela en rama|||ING|||Cáscara de limón|||ING|||Sal', 
+    'Lavar el arroz y cocinarlo en agua con canela y cáscara de limón.|||---|||Cuando esté casi cocido, agregar la leche, azúcar y una pizca de sal.|||---|||Mover constantemente hasta que espese.|||---|||Servir frío o caliente, espolvoreando canela en polvo.'
+);
+INSERT INTO receta_tags (receta_id, tag_id) VALUES
+    ((SELECT id FROM recetas WHERE nombre = 'Arroz con Leche Cremoso'), (SELECT id FROM tags WHERE nombre = 'Postre')),
+    ((SELECT id FROM recetas WHERE nombre = 'Arroz con Leche Cremoso'), (SELECT id FROM tags WHERE nombre = 'Fácil'));
+
+-- ===== RECETA 29: Tacos de Res =====
+INSERT INTO recetas (nombre, imagen, ingredientes, pasos) 
+VALUES (
+    'Tacos de Res', 
+    NULL, 
+    'Tortillas de maíz|||ING|||Carne de res en tiras|||ING|||Cebolla|||ING|||Pimiento|||ING|||Ajo|||ING|||Aceite|||ING|||Sal y pimienta|||ING|||Limón', 
+    'Saltear la carne con ajo y aceite.|||---|||Agregar cebolla y pimiento en tiras.|||---|||Sazonar con sal, pimienta y limón.|||---|||Servir en tortillas calientes con salsas al gusto.'
+);
+INSERT INTO receta_tags (receta_id, tag_id) VALUES
+    ((SELECT id FROM recetas WHERE nombre = 'Tacos de Res'), (SELECT id FROM tags WHERE nombre = 'Plato Fuerte')),
+    ((SELECT id FROM recetas WHERE nombre = 'Tacos de Res'), (SELECT id FROM tags WHERE nombre = 'Cena'));
+
+-- ===== RECETA 30: Brownies Caseros =====
+INSERT INTO recetas (nombre, imagen, ingredientes, pasos) 
+VALUES (
+    'Brownies Caseros', 
+    NULL, 
+    'Chocolate derretido|||ING|||Mantequilla|||ING|||Azúcar|||ING|||Huevos|||ING|||Harina|||ING|||Polvo de hornear|||ING|||Nueces (opcional)', 
+    'Derretir el chocolate con la mantequilla.|||---|||Agregar azúcar y huevos batiendo bien.|||---|||Incorporar la harina y el polvo de hornear.|||---|||Añadir nueces si se desea.|||---|||Hornear a 180°C por 25 minutos. Dejar enfriar y cortar en cuadros.'
+);
+INSERT INTO receta_tags (receta_id, tag_id) VALUES
+    ((SELECT id FROM recetas WHERE nombre = 'Brownies Caseros'), (SELECT id FROM tags WHERE nombre = 'Postre')),
+    ((SELECT id FROM recetas WHERE nombre = 'Brownies Caseros'), (SELECT id FROM tags WHERE nombre = 'Fácil'));
+-- mas recetas --
+-- ===== RECETA 31: Huevos revueltos con tomate =====
+INSERT INTO recetas (nombre, imagen, ingredientes, pasos) VALUES
+('Huevos revueltos con tomate', NULL, '2 huevos|||ING|||1 tomate pequeño|||ING|||1 cucharada de aceite|||ING|||Sal al gusto', 'Pica el tomate en trozos pequeños.|||---|||Calienta el aceite en una sartén.|||---|||Agrega el tomate y sofríe por 1 minuto.|||---|||Bate los huevos, agrégalos y mezcla hasta que se cocinen.');
+INSERT INTO receta_tags (receta_id, tag_id) VALUES
+    ((SELECT id FROM recetas WHERE nombre = 'Huevos revueltos con tomate'), (SELECT id FROM tags WHERE nombre = 'Desayuno')),
+    ((SELECT id FROM recetas WHERE nombre = 'Huevos revueltos con tomate'), (SELECT id FROM tags WHERE nombre = 'Fácil'));
+
+-- ===== RECETA 32: Pan con frijoles y queso =====
+INSERT INTO recetas (nombre, imagen, ingredientes, pasos) VALUES
+('Pan con frijoles y queso', NULL, '2 rebanadas de pan|||ING|||1/2 taza de frijoles refritos|||ING|||2 cucharadas de queso rallado', 'Unta los frijoles sobre el pan.|||---|||Agrega queso encima.|||---|||Calienta en sartén o microondas hasta derretir el queso.');
+INSERT INTO receta_tags (receta_id, tag_id) VALUES
+    ((SELECT id FROM recetas WHERE nombre = 'Pan con frijoles y queso'), (SELECT id FROM tags WHERE nombre = 'Desayuno')),
+    ((SELECT id FROM recetas WHERE nombre = 'Pan con frijoles y queso'), (SELECT id FROM tags WHERE nombre = 'Cena')),
+    ((SELECT id FROM recetas WHERE nombre = 'Pan con frijoles y queso'), (SELECT id FROM tags WHERE nombre = 'Fácil'));
+
+-- ===== RECETA 33: Avena con manzana =====
+INSERT INTO recetas (nombre, imagen, ingredientes, pasos) VALUES
+('Avena con manzana', NULL, '1 taza de avena|||ING|||2 tazas de leche o agua|||ING|||1 manzana picada|||ING|||1 cucharada de azúcar o miel', 'Hierve la leche o agua.|||---|||Agrega la avena y cocina 5 minutos.|||---|||Añade la manzana y el azúcar.|||---|||Mezcla y sirve caliente.');
+INSERT INTO receta_tags (receta_id, tag_id) VALUES
+    ((SELECT id FROM recetas WHERE nombre = 'Avena con manzana'), (SELECT id FROM tags WHERE nombre = 'Desayuno')),
+    ((SELECT id FROM recetas WHERE nombre = 'Avena con manzana'), (SELECT id FROM tags WHERE nombre = 'Saludable'));
+
+-- ===== RECETA 34: Sándwich de jamón y queso =====
+INSERT INTO recetas (nombre, imagen, ingredientes, pasos) VALUES
+('Sándwich de jamón y queso', NULL, '2 rebanadas de pan de caja|||ING|||1 rebanada de jamón|||ING|||1 rebanada de queso|||ING|||Mantequilla', 'Unta mantequilla en el pan.|||---|||Coloca el jamón y queso entre las rebanadas.|||---|||Tuesta en sartén hasta dorar ambos lados.');
+INSERT INTO receta_tags (receta_id, tag_id) VALUES
+    ((SELECT id FROM recetas WHERE nombre = 'Sándwich de jamón y queso'), (SELECT id FROM tags WHERE nombre = 'Desayuno')),
+    ((SELECT id FROM recetas WHERE nombre = 'Sándwich de jamón y queso'), (SELECT id FROM tags WHERE nombre = 'Cena')),
+    ((SELECT id FROM recetas WHERE nombre = 'Sándwich de jamón y queso'), (SELECT id FROM tags WHERE nombre = 'Fácil'));
+
+-- ===== RECETA 35: Ensalada de pollo (simple) =====
+INSERT INTO recetas (nombre, imagen, ingredientes, pasos) VALUES
+('Ensalada de pollo (simple)', NULL, '1 taza de pollo cocido desmenuzado|||ING|||1 tomate|||ING|||1/4 de lechuga|||ING|||1/4 cebolla|||ING|||Sal y limón', 'Pica los vegetales.|||---|||Mézclalos con el pollo.|||---|||Agrega sal y jugo de limón.|||---|||Sirve fresca.');
+INSERT INTO receta_tags (receta_id, tag_id) VALUES
+    ((SELECT id FROM recetas WHERE nombre = 'Ensalada de pollo (simple)'), (SELECT id FROM tags WHERE nombre = 'Saludable')),
+    ((SELECT id FROM recetas WHERE nombre = 'Ensalada de pollo (simple)'), (SELECT id FROM tags WHERE nombre = 'Cena'));
+
+-- ===== RECETA 36: Tortilla con queso =====
+INSERT INTO recetas (nombre, imagen, ingredientes, pasos) VALUES
+('Tortilla con queso', NULL, '1 tortilla de maíz|||ING|||2 cucharadas de queso rallado|||ING|||1 cucharadita de aceite', 'Calienta el aceite.|||---|||Coloca la tortilla y añade el queso.|||---|||Dobla y cocina hasta que el queso se derrita.');
+INSERT INTO receta_tags (receta_id, tag_id) VALUES
+    ((SELECT id FROM recetas WHERE nombre = 'Tortilla con queso'), (SELECT id FROM tags WHERE nombre = 'Fácil')),
+    ((SELECT id FROM recetas WHERE nombre = 'Tortilla con queso'), (SELECT id FROM tags WHERE nombre = 'Cena'));
+
+-- ===== RECETA 37: Puré de papa =====
+INSERT INTO recetas (nombre, imagen, ingredientes, pasos) VALUES
+('Puré de papa', NULL, '2 papas medianas|||ING|||1 cucharada de mantequilla|||ING|||1/4 taza de leche|||ING|||Sal al gusto', 'Pela y cocina las papas hasta ablandar.|||---|||Tritúralas con mantequilla y leche.|||---|||Agrega sal al gusto y mezcla bien.');
+INSERT INTO receta_tags (receta_id, tag_id) VALUES
+    ((SELECT id FROM recetas WHERE nombre = 'Puré de papa'), (SELECT id FROM tags WHERE nombre = 'Fácil'));
+
+-- ===== RECETA 38: Huevos duros =====
+INSERT INTO recetas (nombre, imagen, ingredientes, pasos) VALUES
+('Huevos duros', NULL, '2 huevos|||ING|||Agua suficiente|||ING|||Sal al gusto', 'Coloca los huevos en una olla con agua.|||---|||Hierve por 10 minutos.|||---|||Enfría con agua y retira la cáscara.');
+INSERT INTO receta_tags (receta_id, tag_id) VALUES
+    ((SELECT id FROM recetas WHERE nombre = 'Huevos duros'), (SELECT id FROM tags WHERE nombre = 'Fácil')),
+    ((SELECT id FROM recetas WHERE nombre = 'Huevos duros'), (SELECT id FROM tags WHERE nombre = 'Saludable'));
+
+-- ===== RECETA 39: Ensalada de atún (rápida) =====
+INSERT INTO recetas (nombre, imagen, ingredientes, pasos) VALUES
+('Ensalada de atún (rápida)', NULL, '1 lata de atún|||ING|||1 tomate|||ING|||1/2 pepino|||ING|||1/4 cebolla|||ING|||Jugo de limón|||ING|||Sal al gusto', 'Pica los vegetales.|||---|||Agrega el atún y mezcla todo.|||---|||Añade limón y sal al gusto.');
+INSERT INTO receta_tags (receta_id, tag_id) VALUES
+    ((SELECT id FROM recetas WHERE nombre = 'Ensalada de atún (rápida)'), (SELECT id FROM tags WHERE nombre = 'Saludable')),
+    ((SELECT id FROM recetas WHERE nombre = 'Ensalada de atún (rápida)'), (SELECT id FROM tags WHERE nombre = 'Fácil'));
+
+-- ===== RECETA 40: Sopa de verduras (básica) =====
+INSERT INTO recetas (nombre, imagen, ingredientes, pasos) VALUES
+('Sopa de verduras (básica)', NULL, '1 zanahoria|||ING|||1 papa|||ING|||1 tomate|||ING|||1 litro de agua|||ING|||Sal al gusto', 'Pica todas las verduras.|||---|||Hierve el agua y agrégalas.|||---|||Cocina 20 minutos o hasta ablandar.|||---|||Agrega sal y sirve caliente.');
+INSERT INTO receta_tags (receta_id, tag_id) VALUES
+    ((SELECT id FROM recetas WHERE nombre = 'Sopa de verduras (básica)'), (SELECT id FROM tags WHERE nombre = 'Saludable')),
+    ((SELECT id FROM recetas WHERE nombre = 'Sopa de verduras (básica)'), (SELECT id FROM tags WHERE nombre = 'Plato Fuerte'));</sql><current_tab id="0"/></tab_sql></sqlb_project>
